@@ -6,6 +6,7 @@ import {
   getTasks,
   updateTask,
 } from "../api/todo_api";
+// TypeScript build will resolve the .ts file automatically
 
 const TaskContext = createContext();
 
