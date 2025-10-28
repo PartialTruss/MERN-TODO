@@ -1,10 +1,6 @@
-const AuthButton = ({
-  text,
-  isdisabled,
-}: {
-  text: string;
-  isdisabled?: boolean;
-}) => {
+import { AuthButtonProps } from "./types";
+
+const AuthButton = ({ text, isdisabled }: AuthButtonProps) => {
   return (
     <div className="w-full">
       <button

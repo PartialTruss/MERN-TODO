@@ -1,10 +1,5 @@
 import { motion } from "motion/react";
-
-export interface StatisticsCardsProps {
-  bg_color: string;
-  TasksCount: number;
-  Task_Status: string;
-}
+import { StatisticsCardsProps } from "./types";
 
 const StatisticsCards = ({
   bg_color,

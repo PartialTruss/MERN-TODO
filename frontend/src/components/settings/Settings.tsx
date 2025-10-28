@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Horizontalline from "../common/Horizontal_line";
 import Title from "../common/Title";
-import LogOut from "../form/LogOut";
+import LogOut from "../form/Logout";
 import AvatarImage from "./Avatar";
 import Info from "./Info";
 import Links from "./Links";

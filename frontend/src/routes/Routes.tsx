@@ -1,9 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import ArchivePage from "../pages/ArchivePage";
-import ResponsiveDrawer from "../pages/Dash";
+import ResponsiveDrawer from "../components/common/Dashboard";
 import HomePage from "../pages/HomePage";
 import LoginPage from "../pages/LoginPage";
-import QuotesPage from "../pages/QuotesPage";
 import SettingsPage from "../pages/SettingsPage";
 import SignupPage from "../pages/SignupPage";
 import StatisticPage from "../pages/StatisticsPage";
@@ -23,10 +21,8 @@ const RoutesConfig = () => {
         }
       >
         <Route path="/home" element={<HomePage />} />
-        <Route path="/quotes" element={<QuotesPage />} />
         <Route path="/statistics" element={<StatisticPage />} />
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/archives" element={<ArchivePage />} />
       </Route>
     </Routes>
   );

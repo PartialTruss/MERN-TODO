@@ -3,25 +3,17 @@ import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs, { Dayjs } from "dayjs";
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
-
-interface Props {
-  onDateChange: (isoDate: string | null) => void;
-  initialDate?: string | null;
-  value?: Dayjs | null;
-  onBlur?: () => void;
-}
+import { DatePickerProps } from "./types";
 
 const TaskDatePicker = ({
   onDateChange,
   initialDate = null,
   value,
   onBlur,
-}: Props) => {
+}: DatePickerProps) => {
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(
     value ?? (initialDate ? dayjs(initialDate) : null)
   );
-  const { t } = useTranslation();
 
   const handleDateChange = (date: Dayjs | null) => {
     setSelectedDate(date);
@@ -31,7 +23,7 @@ const TaskDatePicker = ({
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DatePicker
-        label={t("Select Date")}
+        label="Select Date"
         value={selectedDate}
         onChange={handleDateChange}
         // @ts-ignore legacy API kept for compatibility

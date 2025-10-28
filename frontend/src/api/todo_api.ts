@@ -1,11 +1,7 @@
 import API from "./api";
+import { NewTaskPayload } from "./types";
 
-export interface NewTaskPayload {
-    title: string;
-    dueDate?: string | null;
-    dueTime?: string | null;
-    description?: string | null;
-}
+
 
 export type TaskId = string | number;
 

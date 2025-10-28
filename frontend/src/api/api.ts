@@ -9,7 +9,6 @@ API.interceptors.request.use((req: InternalAxiosRequestConfig) => {
   const token = getToken();
 
   if (token) {
-    // Safely set the Authorization header (works with Axios v1+)
     if (req.headers) {
       if (typeof req.headers.set === "function") {
         req.headers.set("Authorization", `Bearer ${token}`);

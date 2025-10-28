@@ -1,11 +1,5 @@
 import { motion } from "framer-motion";
-
-interface CardProps {
-  id?: string | number;
-  author: string;
-  category?: string;
-  quote: string;
-}
+import { CardProps } from "./types";
 
 const Card = ({ id, author, category, quote }: CardProps) => {
   return (

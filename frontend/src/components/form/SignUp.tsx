@@ -6,17 +6,12 @@ import FormLayout from "../../layout/FormLayout";
 import AuthButton from "./AuthButton";
 import AuthInput from "./AuthInput";
 import Title from "./Title";
-
-interface SignupValues {
-  username: string;
-  email: string;
-  password: string;
-}
+import { SignupProps } from "./types";
 
 const SignupForm = () => {
   const navigate = useNavigate();
 
-  const initialValues: SignupValues = {
+  const initialValues: SignupProps = {
     username: "",
     email: "",
     password: "",
@@ -32,7 +27,7 @@ const SignupForm = () => {
       .required("Password is required"),
   });
 
-  const onSubmit = async (values: SignupValues, { setSubmitting }: any) => {
+  const onSubmit = async (values: SignupProps, { setSubmitting }: any) => {
     try {
       const response = await axios.post(
         "https://mern-todo-wvgj.onrender.com/api/auth/signup",

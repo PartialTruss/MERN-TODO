@@ -1,13 +1,10 @@
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
-import { ReactNode, useState } from "react";
+import { useState } from "react";
+import { LongMenuProps } from "./types";
 
-interface Props {
-  children: ReactNode;
-}
-
-const LongMenu = ({ children }: Props) => {
+const LongMenu = ({ children }: LongMenuProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 

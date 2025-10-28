@@ -1,16 +1,5 @@
 import { useState } from "react";
-
-interface Props {
-  label: string;
-  placeholdertext?: string;
-  input_type: string;
-  icon?: string;
-  value: string;
-  onChange: React.ChangeEventHandler<HTMLInputElement>;
-  onBlur?: React.FocusEventHandler<HTMLInputElement>;
-  error?: string | false;
-  name: string;
-}
+import { AuthInputProps } from "./types";
 
 const AuthInput = ({
   label,
@@ -22,7 +11,7 @@ const AuthInput = ({
   onBlur,
   error,
   name,
-}: Props) => {
+}: AuthInputProps) => {
   const [passwordVisibility, setPasswordVisibility] = useState(true);
 
   const toggleVisibility = () => {

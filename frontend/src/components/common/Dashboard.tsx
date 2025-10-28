@@ -1,7 +1,5 @@
 import {
-  ArchiveOutlined,
   BarChartOutlined,
-  FormatQuoteOutlined,
   HomeOutlined,
   SettingsOutlined,
 } from "@mui/icons-material";
@@ -57,10 +55,7 @@ export default function ResponsiveDrawer() {
 
   const menuItems = [
     { text: t("Home"), icon: <HomeOutlined />, link: "/home" },
-    { text: t("Archives"), icon: <ArchiveOutlined />, link: "/archives" },
     { text: t("Statistics"), icon: <BarChartOutlined />, link: "/statistics" },
-    { text: t("Quotes"), icon: <FormatQuoteOutlined />, link: "/quotes" },
-
     { text: t("Settings"), icon: <SettingsOutlined />, link: "/settings" },
   ];
 

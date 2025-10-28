@@ -1,15 +1,8 @@
 import { SortSharp } from "@mui/icons-material";
 import { Box, FormControl, MenuItem, Select } from "@mui/material";
-import { useTranslation } from "react-i18next";
+import { FilterButtonProps } from "./types";
 
-interface Props {
-  filterValue: string;
-  handleFunction: (value: string) => void;
-}
-
-const FilterButton = ({ filterValue, handleFunction }: Props) => {
-  const { t } = useTranslation();
-
+const FilterButton = ({ filterValue, handleFunction }: FilterButtonProps) => {
   return (
     <Box display="flex" justifyContent="center">
       <FormControl size="small">
@@ -24,13 +17,13 @@ const FilterButton = ({ filterValue, handleFunction }: Props) => {
           IconComponent={SortSharp}
         >
           <MenuItem value="all">
-            <p>{t("All")}</p>
+            <p>All</p>
           </MenuItem>
           <MenuItem value="completed">
-            <p>{t("Completed")}</p>
+            <p>Completed</p>
           </MenuItem>
           <MenuItem value="notCompleted">
-            <p>{t("Not Completed")}</p>
+            <p>Not Completed</p>
           </MenuItem>
         </Select>
       </FormControl>

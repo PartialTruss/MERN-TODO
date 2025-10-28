@@ -1,8 +1,4 @@
-import {
-  ArchiveOutlined,
-  DeleteOutlined,
-  InfoOutlined,
-} from "@mui/icons-material";
+import { DeleteOutlined, InfoOutlined } from "@mui/icons-material";
 import {
   Box,
   Dialog,
@@ -15,22 +11,13 @@ import {
 import { Reorder, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { useTasks } from "../../context/Taskcontext";
 import LongMenu from "../common/LongMenu";
 import StarredCheckBox from "../home/Starredcheckbox";
 import TaskSkeleton from "../skeleton/TaskSkeleton";
 import CheckBox from "./CheckBox";
 import EditTask from "./EditTask";
-
-interface Task {
-  _id: string;
-  title: string;
-  completed: boolean;
-  starred: boolean;
-  archived?: boolean;
-  dueDate?: string | null;
-}
+import { TaskListProps } from "./types";
 
 const TaskList = ({ filter }: { filter: string }) => {
   const {
@@ -40,12 +27,9 @@ const TaskList = ({ filter }: { filter: string }) => {
     deleteTaskById,
     updateTaskOrder,
     loadTasks,
-    updateTaskArchived,
   } = useTasks();
-  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [editingTask, setEditingTask] = useState<TaskListProps | null>(null);
   const [loadingTaskId, setLoadingTaskId] = useState<string | null>(null);
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
 
   useEffect(() => {
     if (!tasks.length) {
@@ -53,7 +37,7 @@ const TaskList = ({ filter }: { filter: string }) => {
     }
   }, [filter, tasks]);
 
-  const handleEditClick = (task: Task) => {
+  const handleEditClick = (task: TaskListProps) => {
     setEditingTask(task);
   };
 
@@ -93,24 +77,11 @@ const TaskList = ({ filter }: { filter: string }) => {
     }
   };
 
-  const handleReorder = (newTasks: Task[]) => {
+  const handleReorder = (newTasks: TaskListProps[]) => {
     updateTaskOrder(newTasks as any);
   };
 
-  const handleArchive = async (taskId: string) => {
-    try {
-      setLoadingTaskId(taskId);
-      await updateTaskArchived(taskId, true);
-      toast.success("Task archived successfully!");
-    } catch (error) {
-      console.error("Error archiving task:", error);
-      toast.error("Failed to archive task.");
-    } finally {
-      setLoadingTaskId(null);
-    }
-  };
-
-  const filteredTasks = tasks.filter((task: Task) => {
+  const filteredTasks = tasks.filter((task: TaskListProps) => {
     if (filter === "completed") return task.completed && !task.archived;
     if (filter === "notCompleted") return !task.completed && !task.archived;
     return !task.archived;
@@ -175,7 +146,7 @@ const TaskList = ({ filter }: { filter: string }) => {
                               />
                             </ListItemIcon>
                             <ListItemText className="text-gray-500">
-                              {t("Detail")}
+                              Edit
                             </ListItemText>
                           </MenuItem>
                           <MenuItem>
@@ -186,20 +157,10 @@ const TaskList = ({ filter }: { filter: string }) => {
                               }
                             />
                             <ListItemText className="text-[#F2CC8F] ml-1">
-                              {t("Mark")}
+                              Mark
                             </ListItemText>
                           </MenuItem>
-                          <MenuItem onClick={() => handleArchive(task._id)}>
-                            <ListItemIcon>
-                              <ArchiveOutlined
-                                className="text-blue-500"
-                                fontSize="small"
-                              />
-                            </ListItemIcon>
-                            <ListItemText className="text-blue-500">
-                              {t("Archive")}
-                            </ListItemText>
-                          </MenuItem>
+
                           <MenuItem onClick={() => handleDelete(task._id)}>
                             <ListItemIcon>
                               <DeleteOutlined
@@ -208,7 +169,7 @@ const TaskList = ({ filter }: { filter: string }) => {
                               />
                             </ListItemIcon>
                             <ListItemText className="text-red-600">
-                              {t("Delete")}
+                              Delete
                             </ListItemText>
                           </MenuItem>
                         </MenuList>

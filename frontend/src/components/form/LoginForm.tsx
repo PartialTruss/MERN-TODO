@@ -1,7 +1,6 @@
 import axios from "axios";
 import { Form, Formik } from "formik";
 import { Toaster, toast } from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import * as Yup from "yup";
 import { useTasks } from "../../context/Taskcontext";
@@ -18,8 +17,6 @@ interface LoginValues {
 const LoginForm = () => {
   const navigate = useNavigate();
   const { loadTasks } = useTasks();
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
 
   const initialValues: LoginValues = {
     email: "",
@@ -81,8 +78,8 @@ const LoginForm = () => {
           }) => (
             <Form className="w-full flex flex-col gap-7 mt-3">
               <AuthInput
-                label={t("Email")}
-                placeholdertext={t("Enter your Email")}
+                label="Email"
+                placeholdertext="Enter your Email"
                 input_type="email"
                 name="email"
                 value={values.email}
@@ -92,8 +89,8 @@ const LoginForm = () => {
                 error={(touched.email && (errors.email as string)) || false}
               />
               <AuthInput
-                label={t("Password")}
-                placeholdertext={t("Enter your password")}
+                label="Password"
+                placeholdertext="Enter your password"
                 input_type="password"
                 name="password"
                 value={values.password}
@@ -106,13 +103,12 @@ const LoginForm = () => {
               />
 
               <AuthButton
-                text={isSubmitting ? t("Logging...") : t("Login")}
+                text={isSubmitting ? "Logging..." : "Login"}
                 isdisabled={isSubmitting ? true : false}
               />
               <section className=" ml-1 text-sm opacity-50 mb-5">
                 <p>
-                  {t("No Account?")}{" "}
-                  <Link to="/signup">{t("Create one!")}</Link>
+                  No Account? <Link to="/signup">Create one!</Link>
                 </p>
               </section>
               <Toaster position="top-left" reverseOrder={false} />

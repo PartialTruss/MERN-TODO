@@ -14,22 +14,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTasks } from "../../context/Taskcontext";
 import TaskDatePicker from "./DatePicker";
+import { EditTaskProps } from "./types";
 
-interface Task {
-  _id: string;
-  title?: string;
-  dueDate?: string | null;
-  dueTime?: string | null;
-  description?: string | null;
-}
-
-interface Props {
-  task: Task | null;
-  open: boolean;
-  onCancel: () => void;
-}
-
-const EditTask = ({ task, open, onCancel }: Props) => {
+const EditTask = ({ task, open, onCancel }: EditTaskProps) => {
   const { updateTaskStatus } = useTasks();
   const [editedTitle, setEditedTitle] = useState("");
   const [dueDate, setDueDate] = useState<Dayjs | null>(null);
@@ -149,7 +136,6 @@ const EditTask = ({ task, open, onCancel }: Props) => {
                       value={dueTime}
                       onChange={(time) => setDueTime(time)}
                       renderInput={(params) => (
-                        // @ts-ignore legacy signature
                         <TextField {...params} fullWidth />
                       )}
                       onBlur={() => setIsEditingDueTime(false)}

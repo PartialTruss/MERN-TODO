@@ -1,9 +1,5 @@
-import React, { ReactNode } from "react";
-
-interface FormLayoutProps {
-  children: ReactNode;
-  height?: string;
-}
+import React from "react";
+import { FormLayoutProps } from "./types";
 
 const FormLayout: React.FC<FormLayoutProps> = ({ children, height }) => {
   return (

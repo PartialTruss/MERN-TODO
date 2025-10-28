@@ -1,12 +1,7 @@
 import { useState } from "react";
+import { CheckboxProps } from "./types";
 
-interface Props {
-  isChecked: boolean;
-  changeStatus: (checked: boolean) => void;
-  disabled?: boolean;
-}
-
-const CheckBox = ({ isChecked, changeStatus, disabled }: Props) => {
+const CheckBox = ({ isChecked, changeStatus, disabled }: CheckboxProps) => {
   const [localChecked, setLocalChecked] = useState(isChecked);
 
   const handleChange = () => {

@@ -1,6 +1,7 @@
 import { Star, StarBorder } from "@mui/icons-material";
 import Checkbox from "@mui/material/Checkbox";
 import { useEffect, useState } from "react";
+import { StarredCheckBoxProps } from "./types";
 
 const label = { inputProps: { "aria-label": "Checkbox demo" } } as const;
 
@@ -8,11 +9,9 @@ export default function StarredCheckBox({
   isChecked,
   changeStatus,
   disabled,
-}: {
-  isChecked: boolean;
-  changeStatus: (checked: boolean) => void;
-  disabled?: boolean;
-}) {
+}: 
+  StarredCheckBoxProps
+) {
   const [localChecked, setLocalChecked] = useState(isChecked);
 
   useEffect(() => {

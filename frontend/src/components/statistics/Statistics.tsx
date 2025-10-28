@@ -8,16 +8,12 @@ import {
 } from "chart.js";
 import { useEffect, useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useTranslation } from "react-i18next";
 import { useTasks } from "../../context/Taskcontext";
 import StatisticsCards from "./Statistics_Cards";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const Statistics = () => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
-
   const { tasks } = useTasks();
   const [completedTasksCount, setCompletedTasksCount] = useState(0);
   const [incompleteTasksCount, setIncompleteTasksCount] = useState(0);
@@ -30,10 +26,10 @@ const Statistics = () => {
   }, [tasks]);
 
   const data = {
-    labels: [t("Completed"), t("In Progress"), t("Starred")],
+    labels: ["Completed", "In Progress", "Starred"],
     datasets: [
       {
-        label: t("Tasks"),
+        label: "Tasks",
         data: [completedTasksCount, incompleteTasksCount, starredTaskCount],
         backgroundColor: ["#81B29A", "#EAB69F", "#F2CC8F"],
         barThickness: 100,
@@ -73,20 +69,20 @@ const Statistics = () => {
 
   return (
     <>
-      <div className={`grid sm:grid-cols-3 gap-3 mt-10 ${isRTL ? "rtl" : ""}`}>
+      <div className={`grid sm:grid-cols-3 gap-3 mt-10 `}>
         <StatisticsCards
           bg_color="bg-[#81B29A]"
           TasksCount={completedTasksCount}
-          Task_Status={t("Completed")}
+          Task_Status="Completed"
         />
         <StatisticsCards
           bg_color="bg-[#EAB69F]"
           TasksCount={incompleteTasksCount}
-          Task_Status={t("In Progress")}
+          Task_Status="In Progress"
         />
         <StatisticsCards
           bg_color="bg-[#F2CC8F]"
-          Task_Status={t("Starred")}
+          Task_Status="Starred"
           TasksCount={starredTaskCount}
         />
       </div>
