@@ -1,15 +1,7 @@
 import mongoose, { Document, Model, Schema } from "mongoose";
+import { TodoDocument } from "./types";
 
-export interface TodoDocument extends Document {
-    userId: mongoose.Types.ObjectId;
-    title: string;
-    completed: boolean;
-    starred: boolean;
-    archived: boolean;
-    dueDate?: Date;
-    dueTime?: string;
-    description?: string;
-}
+
 
 const todoSchema = new Schema<TodoDocument>(
     {

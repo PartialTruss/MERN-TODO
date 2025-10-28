@@ -4,7 +4,6 @@ import express from "express";
 import helmet from "helmet";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/auth-routes";
-import quotesRoutes from "./routes/quotes-routes";
 import todoRoutes from "./routes/todo-routes";
 import userRoutes from "./routes/user-routes";
 
@@ -37,7 +36,6 @@ app.use(express.json());
 
 app.use("/api/todos", todoRoutes);
 app.use("/api/auth", authRoutes);
-app.use("/api/quotes", quotesRoutes);
 app.use("/api/users", userRoutes);
 
 const PORT = process.env.PORT || 5000;

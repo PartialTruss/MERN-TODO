@@ -1,10 +1,7 @@
-import mongoose, { Document, Model, Schema } from "mongoose";
+import mongoose, { Model, Schema } from "mongoose";
+import { UserDocument } from "./types";
 
-export interface UserDocument extends Document {
-    username: string;
-    email: string;
-    password: string;
-}
+
 
 const userSchema = new Schema<UserDocument>({
     username: {

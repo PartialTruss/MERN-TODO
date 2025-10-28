@@ -1,13 +1,8 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
+import { DecodedToken } from "./types";
 
-interface DecodedToken {
-    id: string;
-    email?: string;
-    username?: string;
-    iat?: number;
-    exp?: number;
-}
+
 
 export interface AuthenticatedRequest extends Request {
     user?: DecodedToken;

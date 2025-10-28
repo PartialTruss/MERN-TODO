@@ -139,23 +139,3 @@ export const deleteTodo = async (req: AuthenticatedRequest, res: Response) => {
     }
 };
 
-export const archiveTodo = async (req: AuthenticatedRequest, res: Response) => {
-    try {
-        const { id } = req.params as Record<string, string>;
-        const { archived } = req.body as Record<string, any>;
-
-        const updatedTodo = await Todo.findByIdAndUpdate(
-            id,
-            { archived },
-            { new: true }
-        );
-
-        if (!updatedTodo) {
-            return res.status(404).json({ message: "Todo not found" });
-        }
-
-        res.json(updatedTodo);
-    } catch (error: any) {
-        res.status(500).json({ message: "Error updating todo", error });
-    }
-};
