@@ -1,13 +1,13 @@
 import express from "express";
 import {
-  archiveTodo,
-  completedTodo,
-  createTodo,
-  deleteTodo,
-  getTodos,
-  updateTodo,
-} from "../controllers/todo-controller.js";
-import authMiddleware from "../middleware/auth-middleware.js";
+    archiveTodo,
+    completedTodo,
+    createTodo,
+    deleteTodo,
+    getTodos,
+    updateTodo,
+} from "../controllers/todo-controller";
+import authMiddleware from "../middleware/auth-middleware";
 
 const router = express.Router();
 
