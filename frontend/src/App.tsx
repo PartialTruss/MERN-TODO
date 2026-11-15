@@ -1,17 +1,33 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter as Router } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import { BrowserRouter } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
 import RoutesConfig from "./routes/Routes";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
-const App = () => {
+export default function App() {
   return (
-    <Router>
-      <QueryClientProvider client={queryClient}>
-        <RoutesConfig />
-      </QueryClientProvider>
-    </Router>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AuthProvider>
+          <RoutesConfig />
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              className: "!bg-surface !text-ink !border !border-line !shadow-soft",
+            }}
+          />
+        </AuthProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
   );
-};
-
-export default App;
+}

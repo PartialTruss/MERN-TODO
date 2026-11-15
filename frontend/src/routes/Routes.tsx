@@ -1,31 +1,26 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import ResponsiveDrawer from "../components/common/Dashboard";
+import AppShell from "../layout/AppShell";
 import HomePage from "../pages/HomePage";
 import LoginPage from "../pages/LoginPage";
 import SettingsPage from "../pages/SettingsPage";
 import SignupPage from "../pages/SignupPage";
-import StatisticPage from "../pages/StatisticsPage";
+import StatisticsPage from "../pages/StatisticsPage";
 import ProtectedRoute from "./ProtectedRoute";
 
-const RoutesConfig = () => {
+export default function RoutesConfig() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" />} />
+      <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
-      <Route
-        element={
-          <ProtectedRoute>
-            <ResponsiveDrawer />
-          </ProtectedRoute>
-        }
-      >
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/statistics" element={<StatisticPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppShell />}>
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/statistics" element={<StatisticsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+        </Route>
       </Route>
+      <Route path="*" element={<Navigate to="/home" replace />} />
     </Routes>
   );
-};
-
-export default RoutesConfig;
+}
