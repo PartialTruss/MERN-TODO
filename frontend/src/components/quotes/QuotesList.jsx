@@ -34,21 +34,25 @@ const QuotesList = () => {
   if (loading && page == 1) return <Loading />;
 
   const main = {
+    "& .MuiPaginationItem-root": {
+      color: "var(--text-primary)",
+    },
     "& .Mui-selected": {
-      bgcolor: "#F2CC8F",
+      bgcolor: "#F2CC8F !important",
+      color: "#3D405B",
     },
   };
 
   return (
-    <div className="mt-10 ">
-      {error && <p className="text-red-500">{error}</p>}
+    <div className="mt-10">
+      {error && <p className="text-red-400">{error}</p>}
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {currentQuotes.map((item, id) => (
           <Card key={id} author={item.author} quote={item.quote} />
         ))}
       </ul>
 
-      <div className="flex justify-center mt-10 ">
+      <div className="flex justify-center mt-10 pb-6">
         <Pagination
           count={totalPages}
           page={page}

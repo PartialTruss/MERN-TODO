@@ -3,7 +3,7 @@ import Title from "../components/common/Title";
 
 const ArchivePage = () => {
   return (
-    <div className="h-screen">
+    <div className="pb-8">
       <Title section_title="Archives" />
       <Archive />
     </div>

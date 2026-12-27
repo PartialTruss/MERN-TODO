@@ -17,29 +17,22 @@ const AuthInput = ({
     setPasswordVisibility((prev) => !prev);
   };
 
-  // Determine input border color based on validity
   const inputBorderClass = error
-    ? "border-red-500 focus-within:ring-red-500"
+    ? "border-red-500 focus-within:ring-red-400"
     : value
-    ? "border-green-500 focus-within:ring-green-500"
-    : "border-gray-300 focus-within:ring-blue-600";
+    ? "border-[#81B29A] focus-within:ring-[#81B29A]"
+    : "border-gray-300 focus-within:ring-[#777ab6]";
 
   return (
     <>
       <label
-        className={`relative block rounded-md border-[1px] ${
-          error
-            ? "border-red-500 focus-within:ring-red-500"
-            : value
-            ? "border-green-500 focus-within:ring-green-500"
-            : "border-gray-300 focus-within:ring-blue-600"
-        } focus-within:ring-1 w-full`}
+        className={`relative block rounded-md border ${inputBorderClass} focus-within:ring-1 w-full transition-shadow duration-200 hover:shadow-sm`}
       >
         {icon && (
           <img
             src={icon}
-            alt="Input Icon"
-            className="absolute left-2 top-1/2 transform -translate-y-1/2 w-5 h-5 text-blue-700"
+            alt=""
+            className="absolute left-2 top-1/2 transform -translate-y-1/2 w-5 h-5 opacity-80"
           />
         )}
 
@@ -50,7 +43,7 @@ const AuthInput = ({
               ? "password"
               : "text"
           }
-          className="peer border-none bg-transparent focus:border-transparent focus:outline-none focus:ring-0 placeholder:text-sm placeholder:font-thin px-10 h-[46px]"
+          className="peer border-none bg-transparent focus:border-transparent focus:outline-none focus:ring-0 placeholder:text-sm placeholder:font-thin px-10 h-[46px] w-full text-[#3D405B]"
           placeholder={placeholdertext}
           value={value}
           onChange={onChange}
@@ -65,12 +58,13 @@ const AuthInput = ({
           <button
             type="button"
             onClick={toggleVisibility}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 opacity-70 hover:opacity-100"
+            aria-label="Toggle password visibility"
           >
             <img
               src={passwordVisibility ? "eye.svg" : "eye-off.svg"}
-              alt="Toggle Password Visibility"
-              className="w-5 h-5 text-gray-400"
+              alt=""
+              className="w-5 h-5"
             />
           </button>
         )}

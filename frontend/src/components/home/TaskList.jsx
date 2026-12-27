@@ -15,7 +15,6 @@ import {
 import { motion, Reorder } from "motion/react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { useTasks } from "../../context/Taskcontext";
 import LongMenu from "../common/LongMenu";
 import StarredCheckBox from "../home/Starredcheckbox";
@@ -35,8 +34,6 @@ const TaskList = ({ filter }) => {
   } = useTasks();
   const [editingTask, setEditingTask] = useState(null);
   const [loadingTaskId, setLoadingTaskId] = useState(null);
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
 
   useEffect(() => {
     if (!tasks.length) {
@@ -125,12 +122,13 @@ const TaskList = ({ filter }) => {
             {filteredTasks.map((task) => (
               <Reorder.Item key={task._id} value={task}>
                 <motion.div
-                  className="flex flex-col px-3 mt-5 text-white bg-[#474973] rounded-xl xl:w-5/6 justify-between py-3 "
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
+                  className="task-card flex flex-col px-4 mt-5 rounded-xl xl:w-5/6 justify-between py-3.5"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
                 >
-                  <Box display="flex" justifyContent="space-between">
-                    <div className="flex items-center gap-3">
+                  <Box display="flex" justifyContent="space-between" alignItems="center">
+                    <div className="flex items-center gap-3 min-w-0">
                       <CheckBox
                         isChecked={task.completed}
                         changeStatus={() =>
@@ -141,17 +139,17 @@ const TaskList = ({ filter }) => {
                       <section
                         className={
                           task.completed
-                            ? "line-through opacity-60 transition-all duration-500 ease-in-out"
-                            : "none"
+                            ? "line-through opacity-60 transition-all duration-500 ease-in-out truncate"
+                            : "truncate"
                         }
                       >
                         {task.title}
                       </section>
                     </div>
-                    <div className="flex">
+                    <div className="flex items-center gap-1 shrink-0">
                       <Box display="flex" alignItems="center">
                         {task.dueDate && (
-                          <p className="text-sm text-gray-300 mt-1 bg-[#777ab6] px-3 py-1 rounded-md">
+                          <p className="chip text-sm mt-0 px-3 py-1 rounded-md">
                             {new Date(task.dueDate).toLocaleDateString()}
                           </p>
                         )}
@@ -166,7 +164,7 @@ const TaskList = ({ filter }) => {
                               />
                             </ListItemIcon>
                             <ListItemText className="text-gray-500">
-                              {t("Detail")}
+                              Detail
                             </ListItemText>
                           </MenuItem>
                           <MenuItem>
@@ -177,7 +175,7 @@ const TaskList = ({ filter }) => {
                               }
                             />
                             <ListItemText className="text-[#F2CC8F] ml-1">
-                              {t("Mark")}
+                              Mark
                             </ListItemText>
                           </MenuItem>
                           <MenuItem onClick={() => handleArchive(task._id)}>
@@ -188,7 +186,7 @@ const TaskList = ({ filter }) => {
                               />
                             </ListItemIcon>
                             <ListItemText className="text-blue-500">
-                              {t("Archive")}
+                              Archive
                             </ListItemText>
                           </MenuItem>
                           <MenuItem onClick={() => handleDelete(task._id)}>
@@ -199,7 +197,7 @@ const TaskList = ({ filter }) => {
                               />
                             </ListItemIcon>
                             <ListItemText className="text-red-600">
-                              {t("Delete")}
+                              Delete
                             </ListItemText>
                           </MenuItem>
                         </MenuList>

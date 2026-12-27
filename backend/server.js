@@ -13,10 +13,13 @@ connectDB();
 const app = express();
 app.use(express.json());
 
-// Enable CORS for Netlify frontend
 app.use(
   cors({
-    origin: ["https://your-frontend.netlify.app"], // Replace with your Netlify domain
+    origin: [
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "https://your-frontend.netlify.app",
+    ],
     methods: "GET,POST,PUT,DELETE",
     credentials: true,
   })

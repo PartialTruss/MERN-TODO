@@ -3,7 +3,7 @@ import Statistics from "../components/statistics/Statistics";
 
 const StatisticsPage = () => {
   return (
-    <div className=" lg:h-screen p-5 lg:p-0">
+    <div className="p-5 lg:p-0 pb-8">
       <Title section_title="Statistics" />
       <Statistics />
     </div>

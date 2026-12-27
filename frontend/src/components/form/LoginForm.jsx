@@ -1,7 +1,6 @@
 import axios from "axios";
 import { Form, Formik } from "formik";
 import { toast, Toaster } from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import * as Yup from "yup";
 import { useTasks } from "../../context/Taskcontext";
@@ -13,8 +12,6 @@ import Title from "./Title";
 const LoginForm = () => {
   const navigate = useNavigate();
   const { loadTasks } = useTasks();
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
 
   const initialValues = {
     email: "",
@@ -33,7 +30,7 @@ const LoginForm = () => {
   const onSubmit = async (values, { setSubmitting }) => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
+        `${import.meta.env.VITE_API_URL || "http://localhost:3000/api"}/auth/login`,
         values
       );
 
@@ -103,11 +100,15 @@ const LoginForm = () => {
                 text={isSubmitting ? "Logging..." : "Login"}
                 isdisabled={isSubmitting ? true : false}
               />
-              <section className=" ml-1 text-sm opacity-50 mb-5">
+              <section className="ml-1 text-sm opacity-60 mb-5 text-[#3D405B]">
                 <p>
-                  {" "}
-                  {t("No Account?")}{" "}
-                  <Link to="/signup">{t("Create one!")}</Link>
+                  No Account?{" "}
+                  <Link
+                    to="/signup"
+                    className="underline underline-offset-2 hover:opacity-100 opacity-90"
+                  >
+                    Create one!
+                  </Link>
                 </p>
               </section>
               <Toaster position="top-left" reverseOrder={false} />

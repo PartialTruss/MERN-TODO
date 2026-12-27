@@ -1,25 +1,37 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext();
 
-export const CustomThemeProvider = ({ children }) => {
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
+const getInitialTheme = () => {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return "dark";
+};
 
-  const toggleTheme = () => {
-    setIsDarkTheme((prev) => !prev);
-  };
+export const CustomThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const isDarkTheme = theme === "dark";
 
   useEffect(() => {
-    const root = document.documentElement; // Reference to <html>
-    if (isDarkTheme) {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-  }, [isDarkTheme]);
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDarkTheme);
+    root.classList.toggle("light", !isDarkTheme);
+    root.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme, isDarkTheme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  const setDarkTheme = (value) => {
+    setTheme(value ? "dark" : "light");
+  };
 
   return (
-    <ThemeContext.Provider value={{ isDarkTheme, toggleTheme }}>
+    <ThemeContext.Provider
+      value={{ theme, isDarkTheme, toggleTheme, setDarkTheme }}
+    >
       {children}
     </ThemeContext.Provider>
   );

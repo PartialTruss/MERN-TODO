@@ -1,9 +1,5 @@
 const Horizontalline = () => {
-  return (
-    <>
-      <div className="border-b-2 mt-10 opacity-25 border-b-white"></div>
-    </>
-  );
+  return <div className="border-b-2 mt-10 border-[color:var(--border-soft)]" />;
 };
 
 export default Horizontalline;

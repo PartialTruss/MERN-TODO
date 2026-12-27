@@ -5,22 +5,23 @@ const TaskSkeleton = () => {
     <div>
       <li>
         <Box
-          display={"flex"}
-          alignItems={"center"}
-          px={"10px"}
-          sx={{ color: "#fff" }}
-          bgcolor={"#474973"}
-          height={"48px"}
-          width={"83%"}
-          justifyContent={"space-between"}
+          display="flex"
+          alignItems="center"
+          px="16px"
+          sx={{ color: "var(--text-primary)" }}
+          bgcolor="var(--bg-surface)"
+          height="52px"
+          width="83%"
+          borderRadius="12px"
+          justifyContent="space-between"
         >
-          <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+          <Box display="flex" alignItems="center" gap="10px" width="60%">
             <Skeleton variant="circular" width={24} height={24} />
-            <Skeleton variant="text" width="50%" height={24} />
+            <Skeleton variant="text" width="70%" height={24} />
           </Box>
           <Box display="flex" gap="10px">
-            <Skeleton variant="rectangular" width={60} height={36} />
-            <Skeleton variant="rectangular" width={60} height={36} />
+            <Skeleton variant="rounded" width={72} height={28} />
+            <Skeleton variant="circular" width={28} height={28} />
           </Box>
         </Box>
       </li>

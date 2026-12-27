@@ -1,10 +1,7 @@
 import { SortSharp } from "@mui/icons-material";
 import { Box, FormControl, MenuItem, Select } from "@mui/material";
-import { useTranslation } from "react-i18next";
 
 const FilterButton = ({ filterValue, handleFunction }) => {
-  const { t } = useTranslation();
-
   return (
     <Box display="flex" justifyContent="center">
       <FormControl size="small">
@@ -13,19 +10,31 @@ const FilterButton = ({ filterValue, handleFunction }) => {
           onChange={(e) => handleFunction(e.target.value)}
           displayEmpty
           sx={{
-            bgcolor: "#F4F1DE",
+            bgcolor: "var(--bg-filter)",
+            color: "var(--text-on-accent)",
             paddingRight: "10px",
+            borderRadius: "10px",
+            "& .MuiOutlinedInput-notchedOutline": {
+              border: "none",
+            },
+            "&:hover": {
+              bgcolor: "var(--bg-surface-hover)",
+            },
+            "& .MuiSvgIcon-root": {
+              color: "var(--text-on-accent)",
+            },
+            transition: "background-color 0.2s ease",
           }}
           IconComponent={SortSharp}
         >
           <MenuItem value="all">
-            <p>{t("All")}</p>
+            <p>All</p>
           </MenuItem>
           <MenuItem value="completed">
-            <p>{t("Completed")}</p>
+            <p>Completed</p>
           </MenuItem>
           <MenuItem value="notCompleted">
-            <p>{t("Not Completed")}</p>
+            <p>Not Completed</p>
           </MenuItem>
         </Select>
       </FormControl>

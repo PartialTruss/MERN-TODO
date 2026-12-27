@@ -29,7 +29,7 @@ const SignupForm = () => {
   const onSubmit = async (values, { setSubmitting }) => {
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/signup",
+        `${import.meta.env.VITE_API_URL || "http://localhost:3000/api"}/auth/signup`,
         values
       );
 
@@ -104,8 +104,11 @@ const SignupForm = () => {
                 text={isSubmitting ? "Signing up..." : "Sign Up"}
                 isdisabled={isSubmitting}
               />
-              <section className=" ml-1 text-sm opacity-50 mb-5 ">
-                <Link to="/">
+              <section className="ml-1 text-sm opacity-60 mb-5 text-[#3D405B]">
+                <Link
+                  to="/"
+                  className="underline underline-offset-2 hover:opacity-100 opacity-90"
+                >
                   <p>Already have an account?</p>
                 </Link>
               </section>

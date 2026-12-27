@@ -3,7 +3,7 @@ import Settings from "../components/settings/Settings";
 
 const SettingsPage = () => {
   return (
-    <div className="h-screen p-5 lg:p-0">
+    <div className="p-5 lg:p-0 pb-8">
       <Title section_title="Settings" />
       <Settings />
     </div>

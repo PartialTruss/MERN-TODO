@@ -1,0 +1,57 @@
+import Todo from "../models/todo.model.js";
+import { AppError } from "../utils/AppError.js";
+function parseDueDate(value) {
+    if (value === undefined)
+        return undefined;
+    if (value === null || value === "")
+        return null;
+    return new Date(value);
+}
+export async function listTodos(userId, status = "active") {
+    const filter = { userId };
+    if (status === "active") {
+        filter.archived = { $ne: true };
+    }
+    else if (status === "archived") {
+        filter.archived = true;
+    }
+    return Todo.find(filter).sort({ createdAt: -1 }).lean();
+}
+export async function createTodo(userId, input) {
+    const todo = await Todo.create({
+        userId,
+        title: input.title,
+        starred: !!input.starred,
+        dueDate: parseDueDate(input.dueDate ?? undefined),
+        dueTime: input.dueTime ?? undefined,
+        description: input.description ?? undefined,
+    });
+    return todo;
+}
+export async function updateTodo(userId, todoId, input) {
+    const update = { ...input };
+    if ("dueDate" in input) {
+        update.dueDate = parseDueDate(input.dueDate ?? null);
+    }
+    const todo = await Todo.findOneAndUpdate({ _id: todoId, userId }, update, { new: true, runValidators: true });
+    if (!todo) {
+        throw new AppError("Todo not found", 404, "TODO_NOT_FOUND");
+    }
+    return todo;
+}
+export async function setCompleted(userId, todoId, completed) {
+    return updateTodo(userId, todoId, { completed });
+}
+export async function setStarred(userId, todoId, starred) {
+    return updateTodo(userId, todoId, { starred });
+}
+export async function setArchived(userId, todoId, archived) {
+    return updateTodo(userId, todoId, { archived });
+}
+export async function deleteTodo(userId, todoId) {
+    const deleted = await Todo.findOneAndDelete({ _id: todoId, userId });
+    if (!deleted) {
+        throw new AppError("Todo not found", 404, "TODO_NOT_FOUND");
+    }
+    return { message: "Todo deleted successfully" };
+}

@@ -15,7 +15,6 @@ import {
 import { Reorder } from "motion/react";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { useTasks } from "../../context/Taskcontext";
 import LongMenu from "../common/LongMenu";
 import CheckBox from "../home/CheckBox";
@@ -97,9 +96,6 @@ const Archive = () => {
     }
   };
 
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "fa";
-
   const archivedTasks = tasks.filter((task) => task.archived);
 
   return (
@@ -113,8 +109,8 @@ const Archive = () => {
           ))}
         </ul>
       ) : archivedTasks.length === 0 ? (
-        <p className="text-center text-gray-500 mt-10">
-          {t("No archived tasks available")}
+        <p className="text-center text-muted-app mt-10">
+          No archived tasks available
         </p>
       ) : (
         <ul className="mt-10 space-y-8">
@@ -125,9 +121,9 @@ const Archive = () => {
           >
             {archivedTasks.map((task) => (
               <Reorder.Item key={task._id} value={task}>
-                <div className="flex flex-col px-3 mt-5 text-white bg-[#474973] rounded-xl w-5/6 justify-between py-3">
-                  <Box display="flex" justifyContent="space-between">
-                    <div className="flex items-center gap-3">
+                <div className="task-card flex flex-col px-4 mt-5 rounded-xl w-5/6 justify-between py-3.5">
+                  <Box display="flex" justifyContent="space-between" alignItems="center">
+                    <div className="flex items-center gap-3 min-w-0">
                       <CheckBox
                         isChecked={task.completed}
                         changeStatus={() =>
@@ -135,14 +131,14 @@ const Archive = () => {
                         }
                         disabled={loadingTaskId === task._id}
                       />
-                      <section className="opacity-60 transition-all duration-500 ease-in-out">
+                      <section className="opacity-60 transition-all duration-500 ease-in-out truncate">
                         {task.title}
                       </section>
                     </div>
-                    <div className="flex">
+                    <div className="flex items-center gap-1 shrink-0">
                       <Box display="flex" alignItems="center">
                         {task.dueDate && (
-                          <p className="text-sm text-gray-300 mt-1 bg-[#777ab6] px-3 py-1 rounded-md">
+                          <p className="chip text-sm mt-0 px-3 py-1 rounded-md">
                             {new Date(task.dueDate).toLocaleDateString()}
                           </p>
                         )}

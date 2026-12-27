@@ -11,8 +11,8 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useTasks } from "../../context/Taskcontext";
+import TaskAgentRefiner from "./TaskAgentRefiner";
 import TaskDatePicker from "./DatePicker";
 
 const EditTask = ({ task, open, onCancel }) => {
@@ -27,7 +27,6 @@ const EditTask = ({ task, open, onCancel }) => {
   const [isEditingDescription, setIsEditingDescription] = useState(false);
   const [isEditingDueDate, setIsEditingDueDate] = useState(false);
   const [isEditingDueTime, setIsEditingDueTime] = useState(false);
-  const { t } = useTranslation();
 
   useEffect(() => {
     if (task) {
@@ -68,7 +67,8 @@ const EditTask = ({ task, open, onCancel }) => {
       <Container
         maxWidth="sm"
         style={{
-          backgroundColor: "#F4F1DE",
+          backgroundColor: "var(--bg-modal)",
+          color: "var(--text-modal)",
           position: "absolute",
           top: "50%",
           left: "50%",
@@ -76,10 +76,12 @@ const EditTask = ({ task, open, onCancel }) => {
           borderRadius: "8px",
           boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
           padding: "20px",
+          maxHeight: "90vh",
+          overflowY: "auto",
         }}
       >
         <Box display="flex" flexDirection="column" gap="20px">
-          <h1 className="text-xl">{t("Task Detail")}</h1>
+          <h1 className="text-xl">Task Detail</h1>
           <section className="flex flex-col gap-5">
             <Box
               onClick={() => setIsEditingTitle(true)}
@@ -164,6 +166,16 @@ const EditTask = ({ task, open, onCancel }) => {
                 />
               )}
             </Box>
+            <TaskAgentRefiner
+              title={editedTitle}
+              description={description}
+              onApply={({ title, description: nextDescription }) => {
+                setEditedTitle(title);
+                setDescription(nextDescription);
+                setIsEditingTitle(false);
+                setIsEditingDescription(false);
+              }}
+            />
           </section>
 
           <Box
@@ -174,16 +186,28 @@ const EditTask = ({ task, open, onCancel }) => {
             <Button
               variant="contained"
               onClick={handleSave}
-              sx={{ flexGrow: 1, backgroundColor: "#81B29A" }}
+              sx={{
+                flexGrow: 1,
+                backgroundColor: "#81B29A",
+                textTransform: "none",
+                boxShadow: "none",
+                "&:hover": { backgroundColor: "#6fa388", boxShadow: "none" },
+              }}
             >
-              {t("Save")}
+              Save
             </Button>
             <Button
               variant="contained"
               onClick={onCancel}
-              sx={{ flexGrow: 1, backgroundColor: "#C46A64" }}
+              sx={{
+                flexGrow: 1,
+                backgroundColor: "#C46A64",
+                textTransform: "none",
+                boxShadow: "none",
+                "&:hover": { backgroundColor: "#b55d58", boxShadow: "none" },
+              }}
             >
-              {t("Cancel")}
+              Cancel
             </Button>
           </Box>
         </Box>

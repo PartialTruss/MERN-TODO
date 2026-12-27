@@ -18,7 +18,14 @@ const LongMenu = ({ children }) => {
   return (
     <div>
       <IconButton
-        sx={{ color: "lightgray" }}
+        sx={{
+          color: "lightgray",
+          transition: "background-color 0.2s ease, color 0.2s ease",
+          "&:hover": {
+            backgroundColor: "rgba(244, 241, 222, 0.1)",
+            color: "#F4F1DE",
+          },
+        }}
         aria-label="more"
         id="long-button"
         aria-controls={open ? "long-menu" : undefined}
@@ -32,10 +39,18 @@ const LongMenu = ({ children }) => {
         id="long-menu"
         MenuListProps={{
           "aria-labelledby": "long-button",
+          onClick: handleClose,
         }}
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
+        PaperProps={{
+          sx: {
+            borderRadius: "12px",
+            boxShadow: "0 12px 28px rgba(0,0,0,0.18)",
+            mt: 0.5,
+          },
+        }}
       >
         {children}
       </Menu>
